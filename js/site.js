@@ -1,6 +1,6 @@
 {
 // WhatsApp number for orders: international format without +, e.g. 9725XXXXXXXX
-const WA_NUMBER='';
+const WA_NUMBER='972545532316';
 const msg='היי, אני רוצה לשריין GUN נעול במחיר ההשקה (250 ₪). אשמח לפרטים.';
 const url='https://wa.me/'+WA_NUMBER+'?text='+encodeURIComponent(msg);
 document.querySelectorAll('.js-wa').forEach(a=>a.href=url);
