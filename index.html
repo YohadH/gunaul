@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GUN נעול | נעילה שנייה לאקדח בתוך הכספת</title>
+<meta name="description" content="פרצו לו את הכספת עם לום והאקדח נעלם. GUN נעול נולד מפריצה אמיתית: שכבת נעילה שנייה שמחזיקה את האקדח נעול גם כשהכספת נפתחה. הזמנה מוקדמת ב־250 ₪.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="he_IL">
+<meta property="og:site_name" content="GUN נעול">
+<meta property="og:title" content="GUN נעול | נעילה שנייה לאקדח בתוך הכספת">
+<meta property="og:description" content="פרצו לו את הכספת עם לום והאקדח נעלם. GUN נעול נולד מפריצה אמיתית: שכבת נעילה שנייה שמחזיקה את האקדח נעול גם כשהכספת נפתחה. הזמנה מוקדמת ב־250 ₪.">
+<meta property="og:image" content="img/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0b0b0c">
+<link rel="icon" type="image/png" href="img/favicon.png">
+<link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body id="top">
+<nav><div class="wrap">
+  <a href="#top" aria-label="לראש הדף"><img src="img/logo_w.png" alt="GUN נעול"></a>
+  <div class="tabs"><a href="#story">הסיפור</a><a href="#sim">הרכבה</a><a href="#product">המוצר</a><a href="#faq">שאלות</a></div>
+  <a class="cta2 js-wa" href="#" target="_blank" rel="noopener">שריון ב־250 ₪</a>
+</div></nav>
+<main>
+<header class="band hero h-home"><div class="wrap" style="display:contents">
+  <div>
+    <img class="logo" src="img/logo_w.png" alt="GUN נעול – לוגו">
+    <h1>פרצו לו את הכספת עם לום. האקדח נעלם.</h1>
+    <p class="sub">GUN נעול נולד מפריצה אמיתית.</p>
+    <p class="launch"><b>מחיר השקה</b><span><strong>250 ₪</strong> ל־100 הראשונות</span><span>אספקה עד 14 יום</span></p>
+    <div class="cta"><a class="wa js-wa" href="#" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 20l1.3-3.9A8 8 0 1 1 8 19z"/><path d="M9 9.5c.3 1.9 1.7 3.6 4 4.6l1-1.2 2 .8-.4 1.6c-3.4.2-7-3.2-7.4-6.6L9.8 8l1 1.8z" fill="currentColor" stroke="none"/></svg><span>שריון יחידה בוואטסאפ</span></a><a class="btn" href="#sim">צפו בהרכבה</a></div>
+    <p class="wanote">שריון בהודעה בלבד, בלי תשלום.</p>
+  </div>
+  <figure><img src="img/p_locked.jpg" alt="אקדח נעול בתוך כספת עם GUN נעול"></figure>
+</div></header>
+<section class="band story" id="story"><div class="wrap">
+  <div class="txt">
+    <h2>הסיפור שמאחורי GUN נעול</h2>
+    <p>רעננה. מי שפיתח את GUN נעול החזיק אקדח בכספת בבית, כמו שצריך.</p>
+    <p>פורצים פרצו את דלת הכספת עם לום ולקחו את האקדח. הוא לא חזר.</p>
+    <p class="big">הוא עשה הכל נכון, וזה לא הספיק.</p>
+    <p>מזה נולד GUN נעול: נעילה שנייה בתוך הכספת, שמחזיקה את האקדח גם כשהדלת כבר נפתחה.</p>
+  </div>
+  <figure><img src="img/p_gun.jpg" alt="אקדח נעול על הפין בתוך הכספת"></figure>
+</div></section>
+<section class="band intro2" style="padding-bottom:8px"><div class="wrap"><h2>ככה זה מורכב</h2><p>גללו לאט, והחלקים יתחברו בתוך הכספת.</p></div></section>
+<section id="sim" aria-label="סימולציית התקנה">
+  <div class="stage">
+    <canvas id="cv" aria-label="הדמיה תלת-ממדית של התקנת המתקן בכספת"></canvas>
+    <div class="vignette"></div>
+    <div class="labels" id="labels"></div>
+    <div class="locked" id="locked"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2"><rect x="4" y="10.5" width="16" height="11" rx="2"/><path d="M8 10.5V7a4 4 0 0 1 8 0v3.5"/><circle cx="12" cy="15.5" r="1.4" fill="#fff"/></svg>נעול.</div>
+    <div class="card" id="card"><div class="n" id="cn"></div><h3 id="ch"></h3><p id="cp"></p><div class="bar"><i id="cb"></i></div></div>
+    <div class="pick" id="pick" hidden>
+      <div class="seg" role="group" aria-label="גודל כספת"><span>כספת</span><button type="button" data-safe="s" aria-pressed="false">קטנה</button><button type="button" data-safe="m" class="on" aria-pressed="true">ביתית</button><button type="button" data-safe="l" aria-pressed="false">גדולה</button></div>
+      <div class="seg" role="group" aria-label="מיקום ההתקנה"><span>התקנה</span><button type="button" data-mount="floor" class="on" aria-pressed="true">רצפה</button><button type="button" data-mount="wall" aria-pressed="false">דופן</button></div>
+    </div>
+    <div class="sh" id="sh" aria-hidden="true">
+      <div class="sh-ic">
+        <svg class="sh-mouse" viewBox="0 0 30 46"><rect x="2" y="2" width="26" height="42" rx="13" fill="none" stroke="#fff" stroke-width="2.4"/><rect class="sh-wheel" x="13.5" y="9" width="3" height="9" rx="1.5" fill="#fff"/></svg>
+        <svg class="sh-touch" viewBox="0 0 30 46"><rect x="3" y="2" width="24" height="42" rx="5" fill="none" stroke="#fff" stroke-width="2.2"/><rect x="11" y="6" width="8" height="2" rx="1" fill="#fff" opacity=".6"/><circle class="sh-dot" cx="15" cy="33" r="5" fill="#fff"/></svg>
+      </div>
+      <div class="sh-tx"><b>גללו למטה כדי להרכיב</b><span>גלילה למעלה מפרקת בחזרה</span></div>
+      <div class="sh-ch"><i></i><i></i><i></i></div>
+    </div>
+    <div class="rail" id="rail"></div>
+    <div class="nogl" id="nogl"><p>ההדמיה התלת-ממדית לא נטענה בדפדפן הזה. שלבי ההתקנה מופיעים בתמונות למטה.</p></div>
+  </div>
+</section>
+<section class="band pains"><div class="wrap"><h2>כספת לבד היא שכבה אחת</h2><div class="g">
+  <div class="c"><b>הדלת נפרצה</b><p class="fix">האקדח עדיין נעול למתקן פלדה שמוברג לכספת.</p></div>
+  <div class="c"><b>מישהו יודע את הקוד</b><p class="fix">בלי המפתח של צילינדר המגנום, האקדח נשאר נעול.</p></div>
+  <div class="c"><b>הכספת נשארה פתוחה</b><p class="fix">האקדח לא שוכב חופשי. הוא נעול, וההדק מכוסה בפלדה.</p></div>
+</div></div></section>
+<section class="band shop" id="product"><div class="wrap pp">
+  <div class="pg">
+    <div class="pm"><img id="pmImg" src="img/pk_kit.jpg" alt="כל חלקי הערכה"></div>
+    <div class="pts"><button type="button" class="pt on" data-src="img/pk_kit.jpg" data-alt="כל חלקי הערכה" aria-label="כל חלקי הערכה"><img src="img/pk_kit.jpg" alt="" loading="lazy"></button><button type="button" class="pt" data-src="img/pk_plate.jpg" data-alt="פלטת בסיס עם פין נעילה" aria-label="פלטת בסיס עם פין נעילה"><img src="img/pk_plate.jpg" alt="" loading="lazy"></button><button type="button" class="pt" data-src="img/pk_cover.jpg" data-alt="מכסה פלדה" aria-label="מכסה פלדה"><img src="img/pk_cover.jpg" alt="" loading="lazy"></button><button type="button" class="pt" data-src="img/pk_lock.jpg" data-alt="צילינדר מגנום עם מפתח" aria-label="צילינדר מגנום עם מפתח"><img src="img/pk_lock.jpg" alt="" loading="lazy"></button><button type="button" class="pt" data-src="img/pk_bolts.jpg" data-alt="4 ברגים ואומים" aria-label="4 ברגים ואומים"><img src="img/pk_bolts.jpg" alt="" loading="lazy"></button><button type="button" class="pt" data-src="img/p_locked.jpg" data-alt="מותקן בכספת אמיתית" aria-label="מותקן בכספת אמיתית"><img src="img/p_locked.jpg" alt="" loading="lazy"></button></div>
+  </div>
+  <div class="pi">
+    <div class="pv">GUN נעול</div>
+    <h2 class="pn">ערכת GUN נעול</h2>
+    <p class="ps">נעילה שנייה לאקדח בתוך הכספת</p>
+    <div class="pr"><span class="now">250 ₪</span><span class="tag">מחיר השקה</span></div>
+    <p class="pr2">ל־100 היחידות הראשונות, אחר כך 300 ₪.</p>
+    <p class="pd">מתקן פלדה שמוברג לכספת. האקדח ננעל על פין דרך שמורת ההדק, מתחת למכסה פלדה, ונסגר במפתח.</p>
+    <a class="wa js-wa" href="#" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 20l1.3-3.9A8 8 0 1 1 8 19z"/><path d="M9 9.5c.3 1.9 1.7 3.6 4 4.6l1-1.2 2 .8-.4 1.6c-3.4.2-7-3.2-7.4-6.6L9.8 8l1 1.8z" fill="currentColor" stroke="none"/></svg><span>שריון יחידה בוואטסאפ</span></a>
+    <p class="pnote">ההודעה רק שומרת לכם יחידה. אין תשלום בשלב הזה.</p>
+    <ul class="ptr"><li>אספקה עד 14 יום</li><li>מכני, בלי סוללות</li><li>לכספת שכבר יש לכם</li></ul>
+    <details class="pa" open><summary>מה בערכה</summary><ul class="pk">
+      <li><span>פלטת בסיס עם פין נעילה</span><b>×1</b></li>
+      <li><span>מכסה פלדה</span><b>×1</b></li>
+      <li><span>צילינדר מגנום עם מפתחות</span><b>×1</b></li>
+      <li><span>ברגים ואומים</span><b>×4</b></li></ul></details>
+    <details class="pa"><summary>איך מתקינים</summary><p>מבריגים את הפלטה לכספת, מניחים את האקדח על הפין, סוגרים את המכסה ונועלים במפתח. ההרכבה המלאה מוצגת בסימולציה למעלה.</p></details>
+    <details class="pa"><summary>הזמנה ומשלוח</summary><p>שולחים הודעה בוואטסאפ ואנחנו חוזרים אליכם לסגור את ההזמנה. האספקה עד 14 יום מסגירת ההזמנה.</p></details>
+    <p class="pk-note">תמונות החלקים הן הדמיות תלת־ממד.</p>
+  </div>
+</div></section>
+<section class="band lite"><div class="wrap"><h2>מה זה פותר</h2><div class="ben4">
+  <div><b>נעול גם כשהכספת פתוחה</b><span>הדלת נפרצה או נשארה פתוחה, והאקדח עדיין נעול.</span></div>
+  <div><b>לא נלקח עם האקדח</b><span>מוברג לכספת בארבעה ברגים, לא כמו מנעול הדק.</span></div>
+  <div><b>בלי סוללות</b><span>מכני לגמרי, נפתח במפתח מגנום.</span></div>
+  <div><b>לכספת שכבר יש לך</b><span>לא מחליפים כספת, רק מוסיפים שכבה.</span></div>
+</div></div></section>
+<section class="band cmp"><div class="wrap"><h2>כספת לבד, מנעול הדק, או שתי שכבות</h2><div class="cmpw"><table><thead><tr><th></th><th>כספת בלבד</th><th>מנעול הדק</th><th class="us">כספת + GUN נעול</th></tr></thead><tbody><tr><td>נעול כשהכספת נפתחה</td><td><span class="n">לא</span></td><td><span class="y">כן</span></td><td class="us"><span class="y">כן</span></td></tr><tr><td>מחובר לכספת</td><td><span class="n">—</span></td><td><span class="n">לא</span></td><td class="us"><span class="y">כן</span></td></tr><tr><td>ההדק מכוסה בפלדה</td><td><span class="n">לא</span></td><td><span class="n">חלקית</span></td><td class="us"><span class="y">כן</span></td></tr></tbody></table></div></div></section>
+<section class="band steps" id="photos"><div class="wrap"><h2>בכספת אמיתית</h2><div class="grid"><figure><img src="img/p_base.jpg" alt="מקבעים את הפלטה" loading="lazy"><figcaption><em>שלב 1</em><b>מקבעים את הפלטה</b></figcaption></figure><figure><img src="img/p_gun.jpg" alt="מניחים את האקדח על הפין" loading="lazy"><figcaption><em>שלב 2</em><b>מניחים את האקדח על הפין</b></figcaption></figure><figure><img src="img/p_cover.jpg" alt="סוגרים את המכסה" loading="lazy"><figcaption><em>שלב 3</em><b>סוגרים את המכסה</b></figcaption></figure><figure><img src="img/p_locked.jpg" alt="נועלים במפתח" loading="lazy"><figcaption><em>שלב 4</em><b>נועלים במפתח</b></figcaption></figure></div></div></section>
+<section class="band lite"><div class="wrap"><h2>יתאים לכספת שלכם?</h2><p class="lead2">שלחו תמונה של רצפת הכספת ונבדוק.</p><div class="next"><a class="wa js-wa" href="#" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 20l1.3-3.9A8 8 0 1 1 8 19z"/><path d="M9 9.5c.3 1.9 1.7 3.6 4 4.6l1-1.2 2 .8-.4 1.6c-3.4.2-7-3.2-7.4-6.6L9.8 8l1 1.8z" fill="currentColor" stroke="none"/></svg><span>שליחת תמונה בוואטסאפ</span></a></div></div></section>
+<section class="band end" id="preorder"><div class="wrap pre">
+  <div class="pl"><h2>100 יחידות ראשונות ב־250 ₪</h2><p>מחיר השקה ל־100 היחידות הראשונות, אחר כך 300 ₪. אספקה עד 14 יום.</p></div>
+  <div class="offer"><div class="stock">מלאי השקה: 100 יחידות</div><div class="price"><span class="now">250 ₪</span><span class="was">מחיר השקה</span></div><a class="wa js-wa" href="#" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 20l1.3-3.9A8 8 0 1 1 8 19z"/><path d="M9 9.5c.3 1.9 1.7 3.6 4 4.6l1-1.2 2 .8-.4 1.6c-3.4.2-7-3.2-7.4-6.6L9.8 8l1 1.8z" fill="currentColor" stroke="none"/></svg><span>שריון יחידה בוואטסאפ</span></a><p class="fine">ההודעה רק שומרת לכם יחידה. אין תשלום בשלב הזה.</p></div>
+</div></section>
+<section class="band faq" id="faq"><div class="wrap"><h2>שאלות נפוצות</h2><details><summary>איך מזמינים?</summary><p>שולחים הודעה בוואטסאפ, ואנחנו חוזרים אליכם לסגור את ההזמנה. אין תשלום באתר.</p></details><details><summary>מתי זה מגיע?</summary><p>עד 14 יום מסגירת ההזמנה.</p></details><details><summary>זה יתאים לכספת שלי?</summary><p>שלחו לנו בוואטסאפ תמונה של רצפת הכספת, ונבדוק.</p></details><details><summary>זה מחליף כספת?</summary><p>לא. זו שכבה שנייה בתוך הכספת הקיימת.</p></details></div></section>
+</main>
+<footer><span>© GUN נעול · פיתוח ישראלי · משלים את הכספת, לא מחליף אותה</span><span>מפרט ותכונות לפי תיאור המוצר, טרם אומתו באופן עצמאי.</span></footer>
+<a class="fab js-wa" id="fab" href="#" target="_blank" rel="noopener" aria-label="שליחת הודעה בוואטסאפ"><svg viewBox="0 0 24 24" fill="none" stroke="#06240f" stroke-width="2"><path d="M4 20l1.3-3.9A8 8 0 1 1 8 19z"/><path d="M9 9.5c.3 1.9 1.7 3.6 4 4.6l1-1.2 2 .8-.4 1.6c-3.4.2-7-3.2-7.4-6.6L9.8 8l1 1.8z" fill="#06240f" stroke="none"/></svg></a>
+<script src="js/site.js"></script>
+<script src="vendor/three.min.js"></script>
+<script src="js/sim.js"></script>
+</body>
+</html>
