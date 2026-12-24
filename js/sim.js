@@ -129,9 +129,9 @@ function buildSafe(cfg){
  WR=box(1.2,H,D,mw,W/2+.6,H/2,0);g.add(WR);
  g.add(box(W+3.4,3.2,2.6,mb,0,.4,D/2+.7));
  [[0,.15,-D/2+.25,W,.3,.3],[-W/2+.05,.15,0,.3,.3,D],[W/2-.05,.15,0,.3,.3,D],[-W/2+.05,H/2,-D/2+.25,.3,H,.3],[W/2-.05,H/2,-D/2+.25,.3,H,.3]].forEach(s=>g.add(box(s[3],s[4],s[5],M.seam,s[0],s[1],s[2])));
- const wb=new T.Mesh(new T.CylinderGeometry(.9,.9,.6,6),M.zinc);wb.rotation.x=Math.PI/2;wb.position.set(W*.38,H*.63,-D/2+.4);g.add(wb);
- const gm=new T.Mesh(new T.TorusGeometry(1.1,.35,10,24),S({color:0x111111,roughness:.6}));gm.position.set(W*.2,H*.45,-D/2+.3);g.add(gm);
- const gh=new T.Mesh(new T.CircleGeometry(1,24),M.dark);gh.position.set(W*.2,H*.45,-D/2+.25);g.add(gh);
+ const wb=new T.Mesh(new T.CylinderGeometry(.9,.9,.6,6),M.zinc);wb.rotation.x=Math.PI/2;wb.position.set(W*.42,H*.63,-D/2+.4);g.add(wb);
+ const gm=new T.Mesh(new T.TorusGeometry(1.1,.35,10,24),S({color:0x111111,roughness:.6}));gm.position.set(W*.3,H*.45,-D/2+.3);g.add(gm);
+ const gh=new T.Mesh(new T.CircleGeometry(1,24),M.dark);gh.position.set(W*.3,H*.45,-D/2+.25);g.add(gh);
  const door=new T.Group();door.position.set(-W/2-1.4,-.6,D/2+2);door.rotation.y=-1.98;
  door.add(box(W+2.6,H+2,4.4,mb,(W+2.6)/2,(H+2)/2-.4,2.2));
  door.add(box(W-4,H-4,.4,S({color:0x202225,roughness:.6,metalness:.4}),(W+2.6)/2,(H+2)/2-.4,-.15));
@@ -148,9 +148,9 @@ const rig=new T.Group();scene.add(rig);
 const HOLES=[[-8.6,-4.4],[-8.6,5.6],[12.4,-4.4],[12.4,3.8]];
 HOLES.forEach(h=>{const c=new T.Mesh(new T.CircleGeometry(.55,20),M.dark);c.rotation.x=-Math.PI/2;c.position.set(h[0],.02,h[1]);rig.add(c)});
 let WALL=false;
-const qWall=new T.Quaternion().setFromRotationMatrix(new T.Matrix4().makeBasis(new T.Vector3(0,0,-1),new T.Vector3(1,0,0),new T.Vector3(0,-1,0)));
+const qWall=new T.Quaternion().setFromRotationMatrix(new T.Matrix4().makeBasis(new T.Vector3(1,0,0),new T.Vector3(0,0,1),new T.Vector3(0,-1,0)));
 function setMount(){
- if(WALL){rig.quaternion.copy(qWall);rig.position.set(-SD.W/2,SD.wy,1.6)}else{rig.quaternion.identity();rig.position.set(0,0,0)}
+ if(WALL){rig.quaternion.copy(qWall);rig.position.set(-SD.W/2+11,SD.wy,-SD.D/2)}else{rig.quaternion.identity();rig.position.set(0,0,0)}
  rig.updateMatrixWorld(true);
  STEPS[1].p=WALL?'ארבעה ברגים לדופן הכספת.':'ארבעה ברגים לרצפת הכספת.';curStep=-1;
 }
@@ -293,7 +293,7 @@ function pose(p){
   // ---- step 4: lock, key in, key turn ----
   t=seg(p,.68,.79);const l1=eo(cl(t/.55)),l2=settle(cl((t-.58)/.42));
   lock.position.set(0,LOCK_Y+(1-l1)*(17+bob(4))+(1-l2)*3,0);
-  lock.rotation.set(0,(1-l1)*1.2+(WALL?Math.PI:0),(1-l1)*.3);
+  lock.rotation.set(0,(1-l1)*1.2,(1-l1)*.3);
   gTop.material.opacity=pulse(seg(p,.68,.71)*(1-seg(p,.75,.78)),time);
   const ax=Math.max(seg(p,.32,.35)*(1-seg(p,.42,.45)),seg(p,.69,.72)*(1-seg(p,.76,.78)));axis.material.opacity=ax*.6;
   const k=eio(seg(p,.80,.85));keyPivot.position.x=2.74+(1-k)*5;keyPivot.rotation.x=0;
@@ -302,7 +302,7 @@ function pose(p){
   flash.scale.setScalar(1+f*3.5);flash.material.opacity=f>0&&f<1?(1-f)*.9:0;
   // ---- camera ----
   const c=camAt(p),kk=cam.userData.k,dist=c[2]*kk*1.3,sway=Math.sin(time*.25)*.04*(1-seg(p,0,.1));
-  const az=c[0]+sway+(WALL?Math.PI:0),el=c[1];
+  const az=(WALL?Math.PI-c[0]:c[0])+sway,el=c[1];
   cam.position.set(c[3]+Math.sin(az)*Math.cos(el)*dist,c[4]+Math.sin(el)*dist,c[5]+Math.cos(az)*Math.cos(el)*dist);
   tq.set(c[3],c[4],c[5]);
   if(WALL){cam.position.applyMatrix4(rig.matrixWorld);tq.applyMatrix4(rig.matrixWorld)}
