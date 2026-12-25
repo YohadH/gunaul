@@ -9,17 +9,17 @@ const ico={
  lock:'<rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/>',
  flag:'<path d="M5 21V4"/><path d="M5 4h13l-3 4 3 4H5"/>'};
 const ben=[
- ['shield','אבטחה כפולה','שכבת הגנה נוספת מעבר לנעילת הכספת.'],
- ['lock','הגנה עצמאית','הנשק נשאר נעול גם כאשר הכספת פתוחה.'],
- ['anchor','חיזוק עיגון הכספת','ארבע נקודות חיבור נוספות.'],
- ['home','בטיחות בני הבית','נועד לצמצם את הסיכון לגישה בלתי מורשית, בדגש על ילדים.'],
- ['key','נוחות שימוש','נעילה ושחרור באמצעות מפתח.'],
- ['gear','אמינות מכנית','ללא תלות בחשמל, בסוללות או ברכיבים אלקטרוניים.'],
- ['flag','פיתוח ישראלי','פתרון שנולד מתוך הבנת הצורך של בעלי נשק אישי.']];
+ ['shield','שכבה שנייה','נעילה נוספת, אחרי נעילת הכספת.'],
+ ['lock','נעילה על האקדח עצמו','הכספת נפתחה, והאקדח עדיין נעול למתקן.'],
+ ['anchor','מוברג לכספת','ארבעה ברגים, לרצפה או לדופן.'],
+ ['home','הקוד לא מספיק','מי שיודע את קוד הכספת עדיין צריך את המפתח.'],
+ ['key','נפתח במפתח','נעילה ושחרור בסיבוב.'],
+ ['gear','מכני לגמרי','בלי חשמל ובלי סוללות.'],
+ ['flag','פיתוח ישראלי','נולד מפריצה אמיתית.']];
 
 
 const STEPS=[
- {n:'הערכה המפורקת',h:'כל החלקים, לפני ההתקנה',p:'גללו לאט כדי להרכיב.',r:'חלקים'},
+ {n:'הערכה המפורקת',h:'כל החלקים, לפני ההתקנה',p:'פלטה, ברגים, מכסה ומנעול עם מפתח.',r:'חלקים'},
  {n:'שלב 1 מתוך 4',h:'מקבעים את הפלטה',p:'ארבעה ברגים לרצפת הכספת.',r:'פלטה וברגים',img:'p_base',alt:'פלטת הבסיס מוברגת לרצפת הכספת, הפין עומד במרכז'},
  {n:'שלב 2 מתוך 4',h:'מניחים את האקדח',p:'הפין עובר דרך שמורת ההדק.',r:'הנשק',img:'p_gun',alt:'אקדח מונח על הפלטה כשהפין עובר דרך שמורת ההדק'},
  {n:'שלב 3 מתוך 4',h:'סוגרים את המכסה',p:'ההדק מכוסה בפלדה.',r:'מכסה',img:'p_cover',alt:'המכסה העליון סגור מעל האקדח והפין בולט דרכו'},
@@ -35,13 +35,15 @@ function setStep(i,frac){
   $('cb').style.width=(frac*100).toFixed(1)+'%';
 }
 setStep(0,0);
+// step boundaries (progress 0..1); the prev/next buttons jump between these
+const B=[0,.08,.29,.49,.67,.9],STOPS=[...B,1];
 
 // ---------- 3D ----------
-const sim=$('sim'),cv=$('cv');
+const sim=$('sim'),cv=$('cv'),stage=sim.querySelector('.stage'),navEl=$('simnav'),navP=$('simPrev'),navN=$('simNext');
 let ok=!!window.THREE;
 let renderer;
 if(ok){try{renderer=new THREE.WebGLRenderer({canvas:cv,antialias:true});}catch(e){ok=false}}
-if(!ok){$('nogl').style.display='grid';cv.style.display='none';}
+if(!ok){$('nogl').style.display='grid';cv.style.display='none';sim.classList.add('off');stage.removeAttribute('tabindex');}
 else{
 const T=THREE;
 renderer.setPixelRatio(Math.min(devicePixelRatio,2));
@@ -113,14 +115,20 @@ function prof(pts,depth,mat,bev,holes){
 }
 
 // ================= SAFE (selectable) =================
+// real published interiors of pistol safes sold in Israel (cm, 1 unit = 1 cm).
+// Owner rule 2026-12-24: no maker or model names on the page — category + size only. Sources: internal research only.
+// wy = height of the plate centre-line in wall mode: plate spans world y wy-8.3 .. wy+7.2, centred in H
 const SAFES={
- s:{W:36,H:28,D:30,wall:0x8d9196,body:0x1b1c1f,wy:14},
- m:{W:50,H:38,D:34,wall:0xb4b7bc,body:0x17181a,wy:17},
- l:{W:64,H:50,D:42,wall:0xc7c2b5,body:0x2a2d31,wy:19}};
-let safe=null,SD=SAFES.m,WL,WR,WB;
+ s1:{g:'s',n:'קטנה 1',W:34,H:24,D:20,wall:0x8d9196,body:0x1b1c1f},
+ s2:{g:'s',n:'קטנה 2',W:34,H:24,D:22.5,wall:0xa3a6ab,body:0x222428},
+ m1:{g:'m',n:'בינונית 1',W:36,H:28.5,D:20,wall:0xb4b7bc,body:0x17181a},
+ m2:{g:'m',n:'בינונית 2',W:39.4,H:27,D:22,wall:0x9da3a9,body:0x2b2f34},
+ l1:{g:'l',n:'גדולה',W:35,H:43.5,D:27,wall:0xc7c2b5,body:0x2a2d31}};
+Object.values(SAFES).forEach(s=>{s.wy=s.H/2+.55});
+let safe=null,SD=SAFES.m1,WL,WR,WB;
 function buildSafe(cfg){
  if(safe){scene.remove(safe);safe.traverse(o=>{if(o.isMesh)o.geometry.dispose()})}
- SD=cfg;const W=cfg.W,H=cfg.H,D=cfg.D;
+ SD=cfg;const W=cfg.W,H=cfg.H,D=cfg.D;led.position.y=H*.8;
  const mw=M.wall.clone();mw.color.set(cfg.wall);const mb=M.body.clone();mb.color.set(cfg.body);
  const g=new T.Group();
  g.add(box(W,2,D,M.floor,0,-1,0));
@@ -129,9 +137,10 @@ function buildSafe(cfg){
  WR=box(1.2,H,D,mw,W/2+.6,H/2,0);g.add(WR);
  g.add(box(W+3.4,3.2,2.6,mb,0,.4,D/2+.7));
  [[0,.15,-D/2+.25,W,.3,.3],[-W/2+.05,.15,0,.3,.3,D],[W/2-.05,.15,0,.3,.3,D],[-W/2+.05,H/2,-D/2+.25,.3,H,.3],[W/2-.05,H/2,-D/2+.25,.3,H,.3]].forEach(s=>g.add(box(s[3],s[4],s[5],M.seam,s[0],s[1],s[2])));
- const wb=new T.Mesh(new T.CylinderGeometry(.9,.9,.6,6),M.zinc);wb.rotation.x=Math.PI/2;wb.position.set(W*.42,H*.63,-D/2+.4);g.add(wb);
- const gm=new T.Mesh(new T.TorusGeometry(1.1,.35,10,24),S({color:0x111111,roughness:.6}));gm.position.set(W*.3,H*.45,-D/2+.3);g.add(gm);
- const gh=new T.Mesh(new T.CircleGeometry(1,24),M.dark);gh.position.set(W*.3,H*.45,-D/2+.25);g.add(gh);
+ // back-wall details sit right of the wall-mount plate (plate reaches x = -W/2+24.6)
+ const wb=new T.Mesh(new T.CylinderGeometry(.9,.9,.6,6),M.zinc);wb.rotation.x=Math.PI/2;wb.position.set(W/2-2.6,H*.63,-D/2+.4);g.add(wb);
+ const gm=new T.Mesh(new T.TorusGeometry(1.1,.35,10,24),S({color:0x111111,roughness:.6}));gm.position.set(W/2-4.7,H*.45,-D/2+.3);g.add(gm);
+ const gh=new T.Mesh(new T.CircleGeometry(1,24),M.dark);gh.position.set(W/2-4.7,H*.45,-D/2+.25);g.add(gh);
  const door=new T.Group();door.position.set(-W/2-1.4,-.6,D/2+2);door.rotation.y=-1.98;
  door.add(box(W+2.6,H+2,4.4,mb,(W+2.6)/2,(H+2)/2-.4,2.2));
  door.add(box(W-4,H-4,.4,S({color:0x202225,roughness:.6,metalness:.4}),(W+2.6)/2,(H+2)/2-.4,-.15));
@@ -142,7 +151,7 @@ function buildSafe(cfg){
  g.traverse(c=>{if(c.isMesh)c.receiveShadow=true});door.traverse(c=>{if(c.isMesh)c.castShadow=true});
  scene.add(g);safe=g;
 }
-buildSafe(SAFES.m);
+buildSafe(SAFES.m1);
 // everything that mounts to the safe lives in "rig": floor = identity, wall = rotated onto the left wall
 const rig=new T.Group();scene.add(rig);
 const HOLES=[[-8.6,-4.4],[-8.6,5.6],[12.4,-4.4],[12.4,3.8]];
@@ -150,12 +159,15 @@ HOLES.forEach(h=>{const c=new T.Mesh(new T.CircleGeometry(.55,20),M.dark);c.rota
 let WALL=false;
 const qWall=new T.Quaternion().setFromRotationMatrix(new T.Matrix4().makeBasis(new T.Vector3(1,0,0),new T.Vector3(0,0,1),new T.Vector3(0,-1,0)));
 function setMount(){
- if(WALL){rig.quaternion.copy(qWall);rig.position.set(-SD.W/2+11,SD.wy,-SD.D/2)}else{rig.quaternion.identity();rig.position.set(0,0,0)}
+ // wall: plate back sits on the back wall's inner face (z = -D/2+.2)
+ if(WALL){rig.quaternion.copy(qWall);rig.position.set(-SD.W/2+11,SD.wy,-SD.D/2+.2)}else{rig.quaternion.identity();rig.position.set(0,0,0)}
  rig.updateMatrixWorld(true);
  STEPS[1].p=WALL?'ארבעה ברגים לדופן הכספת.':'ארבעה ברגים לרצפת הכספת.';curStep=-1;
 }
 
 // ================= BASE PLATE =================
+// ASSUMPTION (2026-12-24, not confirmed by the owner): kit footprint ~24 x 15.5 cm (plate x -10.4..13.6, z -7.2..8.3),
+// taken from the existing 3D model, not from a drawing. Change these numbers when the owner sends the real size.
 const PT=.35,PH=1.5,Z0=-7.2,Z1=8.3;
 const plate=new T.Group();
 plate.add(slab([[-10.4,Z0+.8],[-9.6,Z0],[-6.2,Z0],[-6.2,Z1],[-9.6,Z1],[-10.4,Z1-.8]],PT,M.coat,[[-8.6,-4.4,.55],[-8.6,5.6,.55]]));
@@ -256,10 +268,15 @@ const pulse=(a,time)=>a*(.55+.45*Math.sin(time*5));
 const COVER_Y=4.62,LOCK_Y=6.42,GUN_Y=1.47;
 // camera keyframes: p, azimuth, elevation, distance, target x,y,z
 const KF=[[0,.75,.6,68,0,13,1],[.09,.55,.8,46,1,2,1],[.24,.35,.72,42,1,2.5,1],[.32,.1,.62,40,0,5,1],[.42,-.12,.55,35,0,3,.5],[.5,.25,.75,38,0,4,0],[.6,.4,1.05,36,0,3,0],[.68,.55,.5,36,0,7,0],[.79,.95,.33,23,1,6,0],[.88,1.12,.24,17,2,6,0],[1,.38,.52,64,0,5,1.5]];
+// fixed framing (sized for the large safe), so the difference between the safes stays visible
+const safeScale=()=>1.13;
 function camAt(p){let i=0;while(i<KF.length-2&&p>KF[i+1][0])i++;
   const a=KF[Math.max(0,i-1)],b=KF[i],c=KF[i+1],d=KF[Math.min(KF.length-1,i+2)],t=cl((p-b[0])/(c[0]-b[0]));
   const o=[];for(let k=1;k<7;k++){const p0=a[k],p1=b[k],p2=c[k],p3=d[k];o.push(.5*(2*p1+(-p0+p2)*t+(2*p0-5*p1+4*p2-p3)*t*t+(-p0+3*p1-3*p2+p3)*t*t*t))}return o}
 let cur=0,target=0,time=0;
+const nextStop=()=>STOPS.find(s=>s>target+.001)??1;
+const prevStop=()=>[...STOPS].reverse().find(s=>s<target-.001)??0;
+function setTarget(v){target=cl(v);navP.disabled=target<=0;navN.disabled=target>=1;sim.dataset.progress=target.toFixed(4)}
 const labels=[
  {t:'פלטת בסיס + פין נעילה',o:plate,a:[-8,2,-6],f:p=>1-seg(p,.10,.17)},
  {t:'4 ברגים ואומים',o:bolts[2],a:[0,3,0],f:p=>1-seg(p,.16,.22)},
@@ -301,14 +318,17 @@ function pose(p){
   const f=seg(p,.888,.93);lock.localToWorld(v3.set(2.8,0,0));flash.position.copy(v3);flash.lookAt(cam.position);
   flash.scale.setScalar(1+f*3.5);flash.material.opacity=f>0&&f<1?(1-f)*.9:0;
   // ---- camera ----
-  const c=camAt(p),kk=cam.userData.k,dist=c[2]*kk*1.3,sway=Math.sin(time*.25)*.04*(1-seg(p,0,.1));
+  // KF was tuned for a 50x38x34 box: wide shots scale with the safe, close-ups on the kit do not
+  const c=camAt(p),kk=cam.userData.k,wide=cl((c[2]-17)/(64-17)),sc=1+(safeScale()-1)*wide;
+  if(!WALL)c[4]*=1+(SD.H/38-1)*wide*.8;
+  // phone: a bit farther back, so the kit in the early steps is not cut off under the picker
+  const dist=c[2]*sc*kk*1.3*(phone.matches?1.12:1),sway=Math.sin(time*.25)*.04*(1-seg(p,0,.1));
   const az=(WALL?Math.PI-c[0]:c[0])+sway,el=c[1];
   cam.position.set(c[3]+Math.sin(az)*Math.cos(el)*dist,c[4]+Math.sin(el)*dist,c[5]+Math.cos(az)*Math.cos(el)*dist);
   tq.set(c[3],c[4],c[5]);
   if(WALL){cam.position.applyMatrix4(rig.matrixWorld);tq.applyMatrix4(rig.matrixWorld)}
   cam.lookAt(tq);
   // ---- UI ----
-  const B=[0,.08,.29,.49,.67,.9];
   const si=p<B[1]?0:p<B[2]?1:p<B[3]?2:p<B[4]?3:4;
   setStep(si,seg(p,B[si],B[si+1]));
   $('locked').classList.toggle('show',p>.9);
@@ -320,10 +340,68 @@ function pose(p){
     el.style.opacity=op.toFixed(2);
     el.style.transform=`translate(${((v3.x+1)/2*W).toFixed(1)}px,${((1-v3.y)/2*H).toFixed(1)}px) translate(-50%,-50%)`;});
 }
+// phone: center the model in the free band between the picker (top) and the step card (bottom),
+// and tell the CSS how tall the card is so "נעול." sits just above it instead of on the kit
+const navEl0=document.querySelector('nav'),pickEl=$('pick'),cardEl=$('card'),phone=matchMedia('(max-width:700px)');
+function frame(){const w=cv.clientWidth,h=cv.clientHeight;if(!w||!h)return;
+  // links to #sim must land below the sticky nav (it wraps to two rows on phones), or inView() refuses
+  if(navEl0)sim.style.scrollMarginTop=(navEl0.offsetHeight+4)+'px';
+  if(!phone.matches){cam.clearViewOffset();stage.style.removeProperty('--cardH');cam.updateProjectionMatrix();return}
+  const top=pickEl&&!pickEl.hidden?pickEl.offsetTop+pickEl.offsetHeight:0,bot=cardEl?cardEl.offsetTop:h;
+  const mid=(top+bot)/2,s=Math.max(-h*.25,Math.min(h*.25,h/2-mid));
+  cam.setViewOffset(w,h,0,s,w,h);cam.updateProjectionMatrix();
+  stage.style.setProperty('--cardH',Math.max(0,h-bot)+'px');}
 function size(){const w=cv.clientWidth,h=cv.clientHeight;if(!w||!h)return;renderer.setSize(w,h,false);cam.aspect=w/h;
-  cam.userData.k=w/h<1?Math.min(2.1,1.1/(w/h)):1;if(w<=700)cam.setViewOffset(w,h,0,h*.1,w,h);else cam.clearViewOffset();cam.updateProjectionMatrix();}
+  cam.userData.k=w/h<1?Math.min(2.1,1.1/(w/h)):1;frame();}
 const ro=new ResizeObserver(size);ro.observe(cv);size();
-function prog(){const r=sim.getBoundingClientRect();const tot=r.height-innerHeight;return cl(-r.top/tot)}
+const ro2=new ResizeObserver(frame);if(pickEl)ro2.observe(pickEl);if(cardEl)ro2.observe(cardEl);
+// ---- input: progress moves only from gestures inside the stage ----
+// wheel: ~2500px of deltaY = full assembly; at 0 (up) or 1 (down) the event passes through and the page scrolls
+const WHEEL_RUN=2500,TOUCH_RUN=1600,KEY_STEP=.03;
+const canMove=d=>d>0?target<1:d<0?target>0:false;
+// the stage only takes the gesture when it is (almost) fully on screen; while it is only partly
+// visible, wheel/touch scroll the page, so passing by the simulation never traps the user
+// a short stage must also clear the sticky nav (navEl0), or its top (card, picker) is cut off under it
+// "short" = fits in the visible area below the nav; a taller stage must cover that whole area
+const inView=()=>{const r=stage.getBoundingClientRect(),vh=innerHeight||document.documentElement.clientHeight,tol=Math.max(24,r.height*.12),navH=navEl0?navEl0.offsetHeight:0;
+  return r.height>=vh-navH-8?(r.top<=navH+tol&&r.bottom>=vh-tol):(r.top>=-tol&&r.bottom<=vh+tol)};
+// once we take the gesture with the stage top under the sticky nav, ease the page so the top sits just below it
+const tuck=()=>{const r=stage.getBoundingClientRect(),n=navEl0?navEl0.offsetHeight:0;if(r.top<n)window.scrollBy({top:r.top-n,behavior:still?'auto':'smooth'})};
+stage.addEventListener('wheel',e=>{
+  if(e.ctrlKey)return; // pinch-zoom on trackpads
+  let dy=e.deltaY;if(e.deltaMode===1)dy*=16;else if(e.deltaMode===2)dy*=stage.clientHeight;
+  if(Math.abs(e.deltaX)>Math.abs(dy)||!canMove(dy)||!inView())return;
+  e.preventDefault();tuck();setTarget(target+dy/WHEEL_RUN);
+},{passive:false});
+let tY=0,tX=0,tMode=0; // tMode: 0 undecided, 1 vertical (ours), 2 not ours (horizontal / pinch / page scroll)
+stage.addEventListener('touchstart',e=>{if(e.touches.length!==1){tMode=2;return}tMode=0;tX=e.touches[0].clientX;tY=e.touches[0].clientY},{passive:true});
+stage.addEventListener('touchmove',e=>{
+  if(tMode===2||e.touches.length!==1){tMode=2;return}
+  const t=e.touches[0],dx=t.clientX-tX,d=tY-t.clientY; // finger up = forward
+  if(tMode===0){
+    // first move decides: sideways, already at the end in this direction, or stage not fully shown -> the page scrolls natively for the whole gesture
+    if(Math.abs(dx)>Math.abs(d)||!canMove(d)||!inView()||!e.cancelable){tMode=2;return}
+    tMode=1;tuck();
+  }
+  tX=t.clientX;tY=t.clientY;
+  if(!e.cancelable)return;
+  e.preventDefault();
+  // reached an end inside a gesture we own: the browser will not start a native scroll now, so hand the rest of the swipe to the page ourselves
+  if(!canMove(d)){try{window.scrollBy({top:d,left:0,behavior:'instant'})}catch(_){window.scrollBy(0,d)}return}
+  setTarget(target+d/TOUCH_RUN);
+},{passive:false});
+stage.addEventListener('keydown',e=>{
+  if(e.target.closest('button'))return;
+  const k=e.key;let v=null;
+  if(k==='ArrowDown')v=target+KEY_STEP;else if(k==='ArrowUp')v=target-KEY_STEP;
+  else if(k==='PageDown')v=nextStop();else if(k==='PageUp')v=prevStop();
+  else if(k==='Home')v=0;else if(k==='End')v=1;
+  if(v===null||!canMove(v-target))return;
+  e.preventDefault();setTarget(v);
+});
+navP.addEventListener('click',()=>setTarget(prevStop()));
+navN.addEventListener('click',()=>setTarget(nextStop()));
+navEl.hidden=false;setTarget(0);
 let vis=true;
 const io=new IntersectionObserver(e=>{vis=e[0].isIntersecting},{rootMargin:'100px'});io.observe(sim);
 const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -334,17 +412,25 @@ function loop(now){
   const dt=Math.min(.05,(now-last)/1000);last=now;
   if(!vis)return;
   if(!still)time+=dt;
-  target=prog();
   if(Math.abs(target-shT)>.0005){shT=target;shIdle=now}
   shEl.classList.toggle('on',target<.015||(now-shIdle>3500&&target<.86));
   cur+=(target-cur)*(still?1:Math.min(1,dt*5));
   pose(cur);WL.visible=cam.position.x>-SD.W/2;WR.visible=cam.position.x<SD.W/2;WB.visible=cam.position.z>-SD.D/2;renderer.render(scene,cam);
 }
-const pick=$('pick');
-if(pick){pick.hidden=false;pick.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
-  if(b.dataset.safe)buildSafe(SAFES[b.dataset.safe]);
+const pick=$('pick'),models=$('models');
+const press=(b,on)=>{b.classList.toggle('on',on);b.setAttribute('aria-pressed',on)};
+function renderModels(g){
+  models.innerHTML=Object.entries(SAFES).filter(([,s])=>s.g===g).map(([k,s])=>
+    `<button type="button" class="mdl${s===SD?' on':''}" data-model="${k}" aria-pressed="${s===SD}" title="רוחב × גובה × עומק, מידות פנים"><b>${s.n}</b><small><span dir="ltr">${s.W}×${s.H}×${s.D}</span> ס״מ (פנים)</small></button>`).join('');
+}
+if(pick){pick.hidden=false;renderModels(SD.g);
+  pick.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+  if(b.dataset.size){const g=b.dataset.size;if(SD.g!==g)buildSafe(Object.values(SAFES).find(s=>s.g===g));renderModels(g)}
+  if(b.dataset.model){buildSafe(SAFES[b.dataset.model]);renderModels(SD.g)}
   if(b.dataset.mount)WALL=b.dataset.mount==='wall';
-  setMount();b.parentNode.querySelectorAll('button').forEach(x=>{x.classList.toggle('on',x===b);x.setAttribute('aria-pressed',x===b)})});}
+  setMount();
+  if(!b.dataset.model)b.parentNode.querySelectorAll('button').forEach(x=>press(x,x===b));});}
+sim.dataset.ready='1';
 requestAnimationFrame(loop);
 }
 }
