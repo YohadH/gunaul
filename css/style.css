@@ -337,3 +337,10 @@ nav .cta2{margin-inline-start:auto;text-decoration:none;color:#06240f;background
 #why,#install,#data{scroll-margin-top:72px}
 .seg button:disabled{opacity:.35;cursor:not-allowed}
 @media(max-width:820px){.stats,.isteps,.itools{grid-template-columns:1fr}.spec{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* centered hero, 2026-12-28 */
+.hero.h-home{grid-template-columns:1fr;justify-items:center;text-align:center;min-height:min(88vh,820px);background:radial-gradient(90% 80% at 50% 35%,#26282c 0%,#0b0b0c 66%)}
+.hero.h-home>div{max-width:760px;display:flex;flex-direction:column;align-items:center}
+.hero.h-home .logo{margin-inline:auto}
+.hero.h-home .sub{max-width:36ch;margin-inline:auto}
+.hero.h-home .cta{justify-content:center}

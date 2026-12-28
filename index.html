@@ -25,7 +25,7 @@
 <body id="top">
 <nav><div class="wrap">
   <a href="#top" aria-label="לראש הדף"><img src="img/logo_w.png" alt="GUN נעול"></a>
-  <div class="tabs"><a href="#story">הסיפור</a><a href="#why">למה</a><a href="#install">התקנה</a><a href="#product">המוצר</a></div>
+  <div class="tabs"><a href="#story">הסיפור</a><a href="#sim">הרכבה</a><a href="#why">למה</a><a href="#product">המוצר</a></div>
   <a class="cta2 js-wa" href="#" target="_blank" rel="noopener">שריון יחידה</a>
 </div></nav>
 <main>
@@ -35,10 +35,9 @@
     <h1>הכספת היא לא סוף הסיפור.</h1>
     <p class="sub">רוב בעלי האקדח בטוחים שאם הוא בכספת, הוא מוגן. אבל עם לום וכמה דקות, גם כספת נפתחת. GUN נעול מוסיף בתוכה נעילה מכנית שנייה, על האקדח עצמו.</p>
     <p class="sub2">תוספת לכספת, לא תחליף לה.</p>
-    <div class="cta"><a class="wa js-wa" href="#" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 20l1.3-3.9A8 8 0 1 1 8 19z"/><path d="M9 9.5c.3 1.9 1.7 3.6 4 4.6l1-1.2 2 .8-.4 1.6c-3.4.2-7-3.2-7.4-6.6L9.8 8l1 1.8z" fill="currentColor" stroke="none"/></svg><span>שריון יחידה בוואטסאפ</span></a><a class="btn" href="#install">איך מתקינים</a></div>
+    <div class="cta"><a class="wa js-wa" href="#" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 20l1.3-3.9A8 8 0 1 1 8 19z"/><path d="M9 9.5c.3 1.9 1.7 3.6 4 4.6l1-1.2 2 .8-.4 1.6c-3.4.2-7-3.2-7.4-6.6L9.8 8l1 1.8z" fill="currentColor" stroke="none"/></svg><span>שריון יחידה בוואטסאפ</span></a><a class="btn" href="#sim">צפו בהרכבה</a></div>
     <p class="wanote">בלי תשלום בשלב הזה.</p>
   </div>
-  <figure><img src="img/hero_safe.jpg" alt="הדמיה: כספת פרוצה, הדלת תלויה באלכסון, פיני הנעילה עקומים ולום על הרצפה"><figcaption>הדמיה להמחשה</figcaption></figure>
 </div></header>
 <section class="band data" id="data"><div class="wrap">
   <h2>אל תפקיר את האקדח שלך!</h2>
@@ -59,6 +58,32 @@
   </div>
   <figure><img src="img/p_gun.jpg" alt="אקדח נעול על הפין בתוך הכספת"></figure>
 </div></section>
+<section class="band intro2" style="padding-bottom:8px"><div class="wrap"><h2>ככה זה מורכב</h2><p>גללו בתוך ההדמיה, והחלקים יתחברו בתוך הכספת.</p></div></section>
+<section id="sim" aria-label="סימולציית התקנה">
+  <div class="stage" tabindex="0" aria-label="הדמיית הרכבה. גלילה, גרירה או חיצים מעלה ומטה מקדמים את ההרכבה">
+    <canvas id="cv" aria-label="הדמיה תלת-ממדית של התקנת המתקן בכספת"></canvas>
+    <div class="vignette"></div>
+    <div class="labels" id="labels"></div>
+    <div class="locked" id="locked"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2"><rect x="4" y="10.5" width="16" height="11" rx="2"/><path d="M8 10.5V7a4 4 0 0 1 8 0v3.5"/><circle cx="12" cy="15.5" r="1.4" fill="#fff"/></svg>נעול.</div>
+    <div class="card" id="card"><div class="n" id="cn"></div><h3 id="ch"></h3><p id="cp"></p><div class="bar"><i id="cb"></i></div><div class="simnav" id="simnav" hidden><button type="button" id="simPrev">שלב קודם</button><button type="button" id="simNext">שלב הבא</button></div></div>
+    <div class="pick" id="pick" hidden>
+      <div class="pick-row"><div class="seg" role="group" aria-label="גודל כספת"><span>כספת</span><button type="button" data-size="s" aria-pressed="false">קטנה</button><button type="button" data-size="m" class="on" aria-pressed="true">בינונית</button><button type="button" data-size="l" aria-pressed="false">גדולה</button></div>
+      <div class="seg" role="group" aria-label="מיקום ההתקנה"><span>התקנה</span><button type="button" data-mount="wall" class="on" aria-pressed="true">דופן</button><button type="button" data-mount="floor" aria-pressed="false" title="התקנה ברצפה: רק בכספת גדולה" disabled>רצפה</button></div></div>
+      <div class="models" id="models" role="group" aria-label="דגם כספת"></div>
+      <p class="simnote">מידות פנים לפי אתרי המוכרים. ההדמיה להמחשה.</p>
+    </div>
+    <div class="sh" id="sh" aria-hidden="true">
+      <div class="sh-ic">
+        <svg class="sh-mouse" viewBox="0 0 30 46"><rect x="2" y="2" width="26" height="42" rx="13" fill="none" stroke="#fff" stroke-width="2.4"/><rect class="sh-wheel" x="13.5" y="9" width="3" height="9" rx="1.5" fill="#fff"/></svg>
+        <svg class="sh-touch" viewBox="0 0 30 46"><rect x="3" y="2" width="24" height="42" rx="5" fill="none" stroke="#fff" stroke-width="2.2"/><rect x="11" y="6" width="8" height="2" rx="1" fill="#fff" opacity=".6"/><circle class="sh-dot" cx="15" cy="33" r="5" fill="#fff"/></svg>
+      </div>
+      <div class="sh-tx"><b>גללו בתוך ההדמיה כדי להרכיב</b><span>גלילה למעלה מפרקת</span></div>
+      <div class="sh-ch"><i></i><i></i><i></i></div>
+    </div>
+    <div class="rail" id="rail"></div>
+    <div class="nogl" id="nogl"><p>ההדמיה לא נטענה בדפדפן הזה. השלבים מופיעים בתמונות למטה.</p></div>
+  </div>
+</section>
 <section class="band pains"><div class="wrap"><h2>כספת לבד היא שכבה אחת</h2><p class="evid">בבדיקה של Stiftung Warentest (גרמניה, 2017) כספות זולות החזיקו מעמד מול פריצה בכלי עבודה, ביניהם לום, עד 2 דקות.</p><div class="g">
   <div class="c"><b>הדלת נפרצה</b><p class="fix">האקדח עצמו עדיין נעול לפלטת פלדה בתוך הכספת. לפורץ יש עוד שכבה לעבור.</p></div>
   <div class="c"><b>מישהו יודע את הקוד</b><p class="fix">הקוד פותח את הכספת, לא את האקדח. לנעילה השנייה צריך מפתח.</p></div>
@@ -118,5 +143,7 @@
 <footer><span>© GUN נעול · תוספת לכספת, לא תחליף לה</span><span>מפרט ותכונות לפי תיאור המוצר, טרם אומתו באופן עצמאי.</span></footer>
 <a class="fab js-wa" id="fab" href="#" target="_blank" rel="noopener" aria-label="שליחת הודעה בוואטסאפ"><svg viewBox="0 0 24 24" fill="none" stroke="#06240f" stroke-width="2"><path d="M4 20l1.3-3.9A8 8 0 1 1 8 19z"/><path d="M9 9.5c.3 1.9 1.7 3.6 4 4.6l1-1.2 2 .8-.4 1.6c-3.4.2-7-3.2-7.4-6.6L9.8 8l1 1.8z" fill="#06240f" stroke="none"/></svg></a>
 <script src="js/site.js"></script>
+<script src="vendor/three.min.js"></script>
+<script src="js/sim.js"></script>
 </body>
 </html>
