@@ -177,7 +177,7 @@ const SLOTF=[[-2.4,2.35],[2.4,2.35],[2.4,2.85],[-2.4,2.85]],SLOTB=[[-2.1,-6.75],
 const pf=slab([[-5,Z0],[5,Z0],[5,Z1],[-5,Z1]],PT,M.coat,[SLOTF,SLOTB]);pf.position.y=PH-PT;plate.add(pf);
 {const len=Math.hypot(1.2,PH-PT)+.06,ang=Math.atan2(PH-PT,1.2);
  [[-5.6,1],[5.6,-1]].forEach(([x,s])=>{const b=box(len,PT,Z1-Z0,M.coat,x,(PH+PT)/2-PT/2,(Z0+Z1)/2);b.rotation.z=s*ang;plate.add(b)});}
-const tab=box(4,3.5,PT,M.coat,8.2,2.05,8.1);plate.add(tab);const tab2=box(3.4,3.5,PT,M.coat,-8,2.05,Z0+.25);plate.add(tab2); // bent stop tabs
+{const tp=new T.Group();tp.position.set(10.4,PT/2,Z1-.05);tp.rotation.x=-.95;tp.add(box(3.2,PT,3.2,M.coat,0,0,1.55));plate.add(tp);} // bent stop tab: bottom-right corner of the wall plate, bent out toward the gun (owner photos 2026-12-29)
 {const lp=[[0,0],[.5,0],[.5,4.5],[.33,4.65],[.33,4.95],[.5,5.1],[.5,5.3],[.4,5.4],[0,5.42]].map(p=>new T.Vector2(p[0],p[1]));
  const pin=new T.Mesh(new T.LatheGeometry(lp,40),M.chrome);pin.position.y=PH;plate.add(pin);
  const weld=new T.Mesh(new T.TorusGeometry(.55,.14,8,28),M.seam);weld.rotation.x=Math.PI/2;weld.position.y=PH+.05;plate.add(weld);}
