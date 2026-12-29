@@ -124,7 +124,7 @@ const SAFES={
  m1:{g:'m',n:'בינונית 1',W:36,H:28.5,D:20,wall:0xb4b7bc,body:0x17181a},
  m2:{g:'m',n:'בינונית 2',W:39.4,H:27,D:22,wall:0x9da3a9,body:0x2b2f34},
  l1:{g:'l',n:'גדולה',W:35,H:43.5,D:27,wall:0xc7c2b5,body:0x2a2d31}};
-Object.values(SAFES).forEach(s=>{s.wy=s.H/2+.55});
+Object.values(SAFES).forEach(s=>{s.wy=s.H/2-1});
 let safe=null,SD=SAFES.m1,WL,WR,WB;
 function buildSafe(cfg){
  if(safe){scene.remove(safe);safe.traverse(o=>{if(o.isMesh)o.geometry.dispose()})}
@@ -154,13 +154,13 @@ function buildSafe(cfg){
 buildSafe(SAFES.m1);
 // everything that mounts to the safe lives in "rig": floor = identity, wall = rotated onto the left wall
 const rig=new T.Group();scene.add(rig);
-const HOLES=[[-7.6,-4.2],[-7.6,4.6],[9.8,-4.0],[8.8,4.6]]; // 4 holes for 10 mm jumbo bolts; 2 (under the gun) are enough
+const HOLES=[[-9.6,2.37],[-9.6,-4.37],[8.65,2.37],[8.65,-4.37]]; // 4 holes for 10 mm jumbo bolts; 2 (under the gun) are enough
 HOLES.forEach(h=>{const c=new T.Mesh(new T.CircleGeometry(.55,20),M.dark);c.rotation.x=-Math.PI/2;c.position.set(h[0],.02,h[1]);rig.add(c)});
 let WALL=true; // wall mount recommended; floor only in large safes
 const qWall=new T.Quaternion().setFromRotationMatrix(new T.Matrix4().makeBasis(new T.Vector3(1,0,0),new T.Vector3(0,0,1),new T.Vector3(0,-1,0)));
 function setMount(){
  // wall: plate back sits on the back wall's inner face (z = -D/2+.2)
- if(WALL){rig.quaternion.copy(qWall);rig.position.set(-SD.W/2+11,SD.wy,-SD.D/2+.2)}else{rig.quaternion.identity();rig.position.set(0,0,0)}
+ if(WALL){rig.quaternion.copy(qWall);rig.position.set(-SD.W/2+12.6,SD.wy,-SD.D/2+.2)}else{rig.quaternion.identity();rig.position.set(0,0,0)}
  rig.updateMatrixWorld(true);
  STEPS[1].p=WALL?'ברגי ג׳מבו 10 מ״מ לדופן הכספת.':'ברגי ג׳מבו 10 מ״מ לרצפת הכספת.';curStep=-1;
 }
@@ -169,15 +169,19 @@ setMount();
 // ================= BASE PLATE =================
 // ASSUMPTION (2026-12-24, not confirmed by the owner): kit footprint ~24 x 15.5 cm (plate x -10.4..13.6, z -7.2..8.3),
 // taken from the existing 3D model, not from a drawing. Change these numbers when the owner sends the real size.
-const PT=.35,PH=1.5,Z0=-7.2,Z1=8.3;
+// Rebuilt 2026-12-29 from the owner's photo of the plate: ~22.5 x 15.5 cm (size estimated from the 10 mm bolt holes),
+// a raised bridge across the middle with two slots for the cover legs, the pin off-centre on the bridge,
+// 4 corner holes for 10 mm jumbo bolts, and one bent stop tab on the right edge, bottom corner (owner: "צד ימין").
+const PT=.35,PH=1.5,Z0=-9.81,Z1=5.69,XL=-11.7,XR=10.8;
 const plate=new T.Group();
-plate.add(slab([[-10.4,Z0+.8],[-9.6,Z0],[-6.2,Z0],[-6.2,Z1],[-9.6,Z1],[-10.4,Z1-.8]],PT,M.coat,[[-7.6,-4.2,.55],[-7.6,4.6,.55]]));
-plate.add(slab([[6.2,Z0],[12.2,Z0],[13.6,Z0+1.4],[13.6,Z1-1.5],[12.1,Z1],[6.2,Z1]],PT,M.coat,[[9.8,-4.0,.55],[8.8,4.6,.55]]));
-const SLOTF=[[-2.4,2.35],[2.4,2.35],[2.4,2.85],[-2.4,2.85]],SLOTB=[[-2.1,-6.75],[2.1,-6.75],[2.1,-6.15],[-2.1,-6.15]];
-const pf=slab([[-5,Z0],[5,Z0],[5,Z1],[-5,Z1]],PT,M.coat,[SLOTF,SLOTB]);pf.position.y=PH-PT;plate.add(pf);
-{const len=Math.hypot(1.2,PH-PT)+.06,ang=Math.atan2(PH-PT,1.2);
- [[-5.6,1],[5.6,-1]].forEach(([x,s])=>{const b=box(len,PT,Z1-Z0,M.coat,x,(PH+PT)/2-PT/2,(Z0+Z1)/2);b.rotation.z=s*ang;plate.add(b)});}
-{const tp=new T.Group();tp.position.set(10.4,PT/2,Z1-.05);tp.rotation.x=-.95;tp.add(box(3.2,PT,3.2,M.coat,0,0,1.55));plate.add(tp);} // bent stop tab: bottom-right corner of the wall plate, bent out toward the gun (owner photos 2026-12-29)
+const cr=.7;
+plate.add(slab([[XL,Z0+cr],[XL+cr,Z0],[-6.4,Z0],[-6.4,Z1],[XL+cr,Z1],[XL,Z1-cr]],PT,M.coat,[[-9.6,2.37,.6],[-9.6,-4.37,.6]]));
+plate.add(slab([[6.15,Z0],[XR-cr,Z0],[XR,Z0+cr],[XR,Z1],[6.15,Z1]],PT,M.coat,[[8.65,2.37,.6],[8.65,-4.37,.6]]));
+const SLOTA=[[-2.05,3.32],[1.8,3.32],[1.8,4.12],[-2.05,4.12]],SLOTB=[[-2.05,-8.55],[1.8,-8.55],[1.8,-7.75],[-2.05,-7.75]];
+const pf=slab([[-5,Z0],[4.75,Z0],[4.75,Z1],[-5,Z1]],PT,M.coat,[SLOTA,SLOTB]);pf.position.y=PH-PT;plate.add(pf);
+{const len=Math.hypot(1.4,PH-PT)+.06,ang=Math.atan2(PH-PT,1.4);
+ [[-5.7,1],[5.45,-1]].forEach(([x,s])=>{const b=box(len,PT,Z1-Z0,M.coat,x,(PH+PT)/2-PT/2,(Z0+Z1)/2);b.rotation.z=s*ang;plate.add(b)});}
+{const tp=new T.Group();tp.position.set(XR-.05,PT/2,3.45);tp.rotation.z=.95;tp.add(box(3,PT,4.4,M.coat,1.5,0,0));plate.add(tp);} // bent stop tab
 {const lp=[[0,0],[.5,0],[.5,4.5],[.33,4.65],[.33,4.95],[.5,5.1],[.5,5.3],[.4,5.4],[0,5.42]].map(p=>new T.Vector2(p[0],p[1]));
  const pin=new T.Mesh(new T.LatheGeometry(lp,40),M.chrome);pin.position.y=PH;plate.add(pin);
  const weld=new T.Mesh(new T.TorusGeometry(.55,.14,8,28),M.seam);weld.rotation.x=Math.PI/2;weld.position.y=PH+.05;plate.add(weld);}
@@ -217,10 +221,13 @@ shad(gun);rig.add(gun);
 
 // ================= TOP COVER =================
 const cover=new T.Group();
-{cover.add(slab([[-6.8,-1.8],[-3.8,-6.6],[3.8,-6.6],[6.8,-1.8],[3.8,2.75],[-3.8,2.75]],.3,M.coat,[[0,0,.62]],.04));
+{// Rebuilt 2026-12-29 from the owner's photos: 4 mm steel, long hexagon along the pistol, legs 11.9 apart into the plate slots
+ cover.add(slab([[-12.6,-4.3],[-2.6,-8.15],[2.6,-8.15],[12.3,-4.2],[12.3,-.2],[2.6,3.72],[-2.6,3.72],[-12.6,-.1]],.4,M.coat,[[0,0,.62]],.04));
  const LH=3.47;
- [[-1.45,2.6,1.8],[1.45,2.6,1.8],[0,-6.45,4]].forEach(l=>{cover.add(box(l[2],LH,.3,M.coat,l[0],-LH/2+.02,l[1]));
-   const b=new T.Mesh(new T.CylinderGeometry(.3,.3,l[2],12,1,false,0,Math.PI/2),M.coat);b.rotation.z=Math.PI/2;cover.add(b);b.position.set(l[0],0,l[1]);});}
+ [[-.12,3.72,3.6],[-.12,-8.15,3.6]].forEach(l=>{cover.add(box(l[2],LH,.4,M.coat,l[0],-LH/2+.02,l[1]));
+   const b=new T.Mesh(new T.CylinderGeometry(.3,.3,l[2],12,1,false,0,Math.PI/2),M.coat);b.rotation.z=Math.PI/2;cover.add(b);b.position.set(l[0],0,l[1]);});
+ // third, angled tab next to the near leg: a stop under the front of the frame
+ const t3=new T.Group();t3.position.set(-4.7,0,3.2);t3.rotation.set(-.45,-.38,0);t3.add(box(2.8,2.4,.4,M.coat,0,-1.2,0));cover.add(t3);}
 shad(cover);rig.add(cover);
 
 // ================= LOCK CYLINDER + KEY =================
@@ -254,7 +261,7 @@ shad(lock);rig.add(lock);
 const glow=(geo)=>{const m=new T.Mesh(geo,new T.MeshBasicMaterial({color:0xffffff,transparent:true,opacity:0,depthWrite:false,blending:T.AdditiveBlending,side:T.DoubleSide}));m.rotation.x=-Math.PI/2;rig.add(m);return m};
 const gHoles=HOLES.slice(2).map(h=>{const m=glow(new T.RingGeometry(.7,1.05,32));m.position.set(h[0],.04,h[1]);return m});
 const gPin=glow(new T.RingGeometry(.75,1.1,40));gPin.position.y=PH+.04;
-const gSlots=[[0,2.6,4.8],[0,-6.45,4.2]].map(s=>{const m=glow(new T.PlaneGeometry(s[2],.6));m.position.set(s[0],PH+.03,s[1]);return m});
+const gSlots=[[-.12,3.72,4.2],[-.12,-8.15,4.2]].map(s=>{const m=glow(new T.PlaneGeometry(s[2],.6));m.position.set(s[0],PH+.03,s[1]);return m});
 const gTop=glow(new T.RingGeometry(.65,.95,40));gTop.position.y=PH+5.44;
 const axisGeo=new T.BufferGeometry().setFromPoints([new T.Vector3(0,PH+5.5,0),new T.Vector3(0,PH+18,0)]);
 const axis=new T.Line(axisGeo,new T.LineDashedMaterial({color:0xffffff,dashSize:.5,gapSize:.4,transparent:true,opacity:0}));axis.computeLineDistances();rig.add(axis);
